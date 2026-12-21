@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Login Page</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: flex-start; /* Moves box to the left side */
+      align-items: center;
+      padding-left: 60px;
+
+      background-color: #1c5f8a;
+      background-image: url('tony.jpeg');
+      background-size: cover;
+      background-position: 65% center; /* Keeps Iron Man clearly visible */
+      background-repeat: no-repeat;
+    }
+
+    /* Keeps heading and box together on the left */
+    .container {
+      width: 340px;
+      text-align: center;
+    }
+
+    .welcome-text {
+      font-family: 'Bebas Neue', sans-serif;
+      color: #000000; /* Black color */
+      font-size: 44px;
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+      text-shadow: 0 2px 10px rgba(255, 255, 255, 0.8);
+    }
+
+    /* Dark blurred box with gold border */
+    .login-box {
+      width: 100%;
+      padding: 28px;
+      border-radius: 12px;
+      text-align: center;
+      background: rgba(12, 22, 38, 0.6);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 209, 102, 0.55);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+    }
+
+    .login-box h2 {
+      color: #ffd166;
+      margin-bottom: 18px;
+      font-size: 24px;
+    }
+
+    .login-box input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 6px;
+      outline: none;
+      background: rgba(255, 255, 255, 0.92);
+      color: #141923;
+      font-size: 14px;
+    }
+
+    /* Iron Man red button */
+    .login-box button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 12px;
+      background-color: #c91f24;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .login-box button:hover {
+      background-color: #a3161b;
+    }
+
+    .switch-text {
+      color: #f1f1f1;
+      font-size: 13px;
+      margin-top: 15px;
+    }
+
+    .switch-text a {
+      color: #ffd166;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .switch-text a:hover {
+      text-decoration: underline;
+    }
+
+    /* Arc reactor cyan color */
+    #message {
+      margin-top: 15px;
+      color: #7ee8ff;
+      font-size: 14px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Welcome heading -->
+    <h1 class="welcome-text">Welcome to my page</h1>
+
+    <!-- Blurred Box -->
+    <div class="login-box">
+
+      <!-- Login Form -->
+      <div id="login-form">
+        <h2>Login</h2>
+        <form onsubmit="loginUser(event)">
+          <input type="text" placeholder="Username" required>
+          <input type="password" placeholder="Password" required>
+          <button type="submit">Log In</button>
+        </form>
+        <p class="switch-text">
+          New user? <a href="#" onclick="showSignup(); return false;">Sign Up</a>
+        </p>
+      </div>
+
+      <!-- Sign Up Form -->
+      <div id="signup-form" style="display: none;">
+        <h2>Sign Up</h2>
+        <form onsubmit="signupUser(event)">
+          <input type="text" placeholder="Full Name" required>
+          <input type="email" placeholder="Email" required>
+          <input type="password" placeholder="Create Password" required>
+          <button type="submit">Create Account</button>
+        </form>
+        <p class="switch-text">
+          Already have an account? <a href="#" onclick="showLogin(); return false;">Log In</a>
+        </p>
+      </div>
+
+      <p id="message"></p>
+    </div>
+  </div>
+
+  <script>
+    function showSignup() {
+      document.getElementById("login-form").style.display = "none";
+      document.getElementById("signup-form").style.display = "block";
+      document.getElementById("message").innerText = "";
+    }
+
+    function showLogin() {
+      document.getElementById("signup-form").style.display = "none";
+      document.getElementById("login-form").style.display = "block";
+      document.getElementById("message").innerText = "";
+    }
+
+    function loginUser(event) {
+      event.preventDefault();
+      document.getElementById("message").innerText = "Logged in successfully!";
+    }
+
+    function signupUser(event) {
+      event.preventDefault();
+      document.getElementById("message").innerText = "Signed up successfully!";
+    }
+  </script>
+
+</body>
+</html>
